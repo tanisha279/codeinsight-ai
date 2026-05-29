@@ -1,0 +1,28 @@
+graph TD;
+classDef classNode fill:#1a1c29,stroke:#7b61ff,stroke-width:2px,color:#fff;
+classDef funcNode fill:#232533,stroke:#00d4ff,stroke-width:1px,color:#fff;
+classDef methodNode fill:#2d2054,stroke:#ff61a6,stroke-width:1px,color:#fff;
+subgraph Database ["Database"]
+    Database_connect["connect()"]:::methodNode;
+    Database_save_order["save_order()"]:::methodNode;
+end
+style Database fill:#1a1c29,stroke:#7b61ff,stroke-width:2px,color:#fff
+subgraph EmailService ["EmailService"]
+    EmailService_send_confirmation["send_confirmation()"]:::methodNode;
+end
+style EmailService fill:#1a1c29,stroke:#7b61ff,stroke-width:2px,color:#fff
+subgraph PaymentProcessor ["PaymentProcessor"]
+    PaymentProcessor_process_payment["process_payment()"]:::methodNode;
+    PaymentProcessor_validate_card["validate_card()"]:::methodNode;
+end
+style PaymentProcessor fill:#1a1c29,stroke:#7b61ff,stroke-width:2px,color:#fff
+    calculate_tax["calculate_tax()"]:::funcNode;
+    process_order["process_order()"]:::funcNode;
+    main["main()"]:::funcNode;
+Database_save_order --> Database_connect;
+PaymentProcessor_process_payment --> PaymentProcessor_validate_card;
+process_order --> calculate_tax;
+process_order --> PaymentProcessor_process_payment;
+process_order --> Database_save_order;
+process_order --> EmailService_send_confirmation;
+main --> process_order;
